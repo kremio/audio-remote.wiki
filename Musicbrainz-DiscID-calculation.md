@@ -1,0 +1,33 @@
+See https://musicbrainz.org/doc/Disc_ID_Calculation
+
+# Example
+## CD TOC from ```cdrecord dev=/dev/cdrom -toc```
+```
+track:   1 lba:         0 (        0) 00:02:00 adr: 1 control: 0 mode: -1
+track:   2 lba:     17848 (    71392) 03:59:73 adr: 1 control: 0 mode: -1
+track:   3 lba:     30969 (   123876) 06:54:69 adr: 1 control: 0 mode: -1
+track:   4 lba:     46655 (   186620) 10:24:05 adr: 1 control: 0 mode: -1
+track:   5 lba:     60616 (   242464) 13:30:16 adr: 1 control: 0 mode: -1
+track:   6 lba:     76295 (   305180) 16:59:20 adr: 1 control: 0 mode: -1
+track:   7 lba:     87619 (   350476) 19:30:19 adr: 1 control: 0 mode: -1
+track:   8 lba:    104349 (   417396) 23:13:24 adr: 1 control: 0 mode: -1
+track:   9 lba:    125591 (   502364) 27:56:41 adr: 1 control: 0 mode: -1
+track:  10 lba:    139249 (   556996) 30:58:49 adr: 1 control: 0 mode: -1
+track:  11 lba:    152466 (   609864) 33:54:66 adr: 1 control: 0 mode: -1
+track:  12 lba:    167994 (   671976) 37:21:69 adr: 1 control: 0 mode: -1
+track:  13 lba:    184911 (   739644) 41:07:36 adr: 1 control: 0 mode: -1
+track:  14 lba:    203205 (   812820) 45:11:30 adr: 1 control: 0 mode: -1
+track:  15 lba:    218117 (   872468) 48:30:17 adr: 1 control: 0 mode: -1
+track:  16 lba:    231713 (   926852) 51:31:38 adr: 1 control: 0 mode: -1
+track:  17 lba:    250625 (  1002500) 55:43:50 adr: 1 control: 0 mode: -1
+track:  18 lba:    269158 (  1076632) 59:50:58 adr: 1 control: 0 mode: -1
+track:  19 lba:    283271 (  1133084) 62:58:71 adr: 1 control: 0 mode: -1
+track:  20 lba:    298959 (  1195836) 66:28:09 adr: 1 control: 0 mode: -1
+track:lout lba:    334253 (  1337012) 74:18:53 adr: 1 control: 0 mode: -1
+```
+## Output from ```cd-discid --musicbrainz```
+```
+20 150 17998 31119 46805 60766 76445 87769 104499 125741 139399 152616 168144 185061 203355 218267 231863 250775 269308 283421 299109 334403
+```
+## Expected DiscID
+d_M.p37bVcYyqGi94zO5XzDVe7w-
