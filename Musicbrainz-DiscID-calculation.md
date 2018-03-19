@@ -71,7 +71,7 @@ bin.forEach( (d) => hash.update(d,'ascii') )
 // Get the buffer holding the SHA-1 digest data
 let digest = hash.digest()
 
-// BASE64 encode formula for Musicbrains
+// BASE64 encode formula for Musicbrainz
 let discId = digest.toString('base64') // Get its BASE64 representation: 'd/M+p37bVcYyqGi94zO5XzDVe7w='
  .replace('+','.').replace('/','_').replace('=','-') // convert +, /, and = to respectively ., _, and -
 // --> 'd_M.p37bVcYyqGi94zO5XzDVe7w-', nailed it!
