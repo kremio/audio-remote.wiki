@@ -25,9 +25,17 @@ track:  19 lba:    283271 (  1133084) 62:58:71 adr: 1 control: 0 mode: -1
 track:  20 lba:    298959 (  1195836) 66:28:09 adr: 1 control: 0 mode: -1
 track:lout lba:    334253 (  1337012) 74:18:53 adr: 1 control: 0 mode: -1
 ```
+
+## Expected DiscID
+d_M.p37bVcYyqGi94zO5XzDVe7w-
+
 ## Output from ```cd-discid --musicbrainz```
 ```
 20 150 17998 31119 46805 60766 76445 87769 104499 125741 139399 152616 168144 185061 203355 218267 231863 250775 269308 283421 299109 334403
 ```
-## Expected DiscID
-d_M.p37bVcYyqGi94zO5XzDVe7w-
+This is how these numbers relate to the content of the TOC given by *cdrecord*:
+- #1: The number of tracks
+- #2 to #21: LBA offset for each track + 150 to account for the lead-in track standard size of 150 logical blocks
+- #22: Lead-out track LBA offset + 150
+
+## Computing the DiscID with Node
