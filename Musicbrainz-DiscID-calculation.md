@@ -39,3 +39,30 @@ This is how these numbers relate to the content of the TOC given by *cdrecord*:
 - #22: Lead-out track LBA offset + 150
 
 ## Computing the DiscID with Node
+```
+// All the audio track LBA offsets
+var toc = "150 17998 31119 46805 60766 76445 87769 104499 125741 139399 152616 168144 185061 203355 218267 231863 250775 269308 283421 299109".split(" ").map( (d) => Number(d) )
+// Fill the array with 0s to reach 99 tracks
+while(toc.length < 99){ toc.push(0) }
+// Add the lead-oud track LBA offset in front of the array
+toc.unshift( 334403 )
+// Create SHA-1 digest object
+const crypto = require('crypto')
+let hash = crypto.createHash('sha1')
+// Convert TOC into hexadecimal uppercase ASCII format
+var bin = toc.reduce( (acc,d) => {
+  acc.push(Number(d).toString(16).padStart(8,0).toUpperCase())
+  return acc
+}, [
+  Number(1).toString(16).padStart(2,0).toUpperCase(), //First track number
+  Number(20).toString(16).padStart(2,0).toUpperCase() //Last track number
+] )
+
+// Update the hash
+bin.forEach( (d) => hash.update(d,'ascii') )
+// Get the buffer holding the SHA-1 digest data
+let digest = hash.digest()
+let discId = digest.toString('base64') // Get its BASE64 representation: 'd/M+p37bVcYyqGi94zO5XzDVe7w='
+ .replace('+','.').replace('/','_').replace('=','-') // convert +, /, and = to respectively ., _, and -
+// --> 'd_M.p37bVcYyqGi94zO5XzDVe7w-', nailed it!
+```
